@@ -6,7 +6,7 @@ Implementation the stack and queue data structures in C++.
 
 - Stack implemented using "std::vector".
 - Queue implemented using a circular buffer.
-- 0(1) time complexity for core operations, amortized where appropriate.
+- O(1) time complexity for core operations, amortized where appropriate.
 
 ## Build and Run
 
