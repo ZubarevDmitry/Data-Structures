@@ -1,10 +1,13 @@
 #include "stack.h"
+#include "queue.h"
 #include <iostream>
 #include <stdexcept>
 #include <cassert>
 #include <string>
 
 int main() {
+
+    std::cout << "=== Testing stack ===\n";
 
     Stack<int> stack;
 
@@ -19,13 +22,11 @@ int main() {
     std::cout << "top() works correctly\n";
 
     stack.pop();
-
     assert(stack.top() == 20);
     std::cout << "pop() works correctly\n";
 
     stack.pop();
     stack.pop();
-
     assert(stack.empty());
     std::cout << "empty() works correctly\n";
 
@@ -46,14 +47,124 @@ int main() {
         exception_caught = true;
     }
     assert(exception_caught);
+
     std::cout << "exceptions work correctly\n";
 
     Stack<std::string> stack2;
 
     stack2.push("Hello");
     stack2.push("World!");
+
     assert(stack2.top() == "World!");
     std::cout << "std::string stack works correctly\n";
+
+    std::cout << "=== Testing queue ===\n";
+
+    Queue<int> queue;
+
+    queue.push(10);
+    queue.push(20);
+    queue.push(30);
+
+    assert(queue.size() == 3);
+    std::cout << "size() works correctly\n";
+
+    assert(queue.front() == 10);
+    std::cout << "front() works correctly\n";
+
+    queue.pop();
+    assert(queue.front() == 20);
+    std::cout << "pop() works correctly\n";
+
+    queue.push(40);
+    queue.push(50);
+
+    queue.pop();
+    assert(queue.front() == 30);
+    queue.pop();
+    assert(queue.front() == 40);
+    queue.pop();
+    assert(queue.front() == 50);
+    std::cout << "the algorithm preserves the order of elements\n";
+
+    queue.pop();
+    assert(queue.empty());
+    std::cout << "empty() works correctly\n";
+
+    Queue<int> queue2;
+
+    queue2.push(10);
+    queue2.push(20);
+    queue2.push(30);
+    queue2.push(40);
+
+    queue2.pop();
+    queue2.pop();
+
+    queue2.push(50);
+    queue2.push(60);
+
+    assert(queue2.size() == 4);
+
+    assert(queue2.front() == 30);
+    queue2.pop();
+    assert(queue2.front() == 40);
+    queue2.pop();
+    assert(queue2.front() == 50);
+    queue2.pop();
+    assert(queue2.front() == 60);
+    queue2.pop();
+
+    assert(queue2.empty());
+
+    std::cout << "cycle buffer works correctly\n";
+
+    Queue<int> queue3;
+
+    queue3.push(10);
+    queue3.push(20);
+    queue3.push(30);
+    queue3.push(40);
+    queue3.pop();
+    queue3.pop();
+    queue3.push(50);
+    queue3.push(60);
+    queue3.push(70);
+
+    assert(queue3.front() == 30);
+    queue3.pop();
+    assert(queue3.front() == 40);
+    queue3.pop();
+    assert(queue3.front() == 50);
+    queue3.pop();
+    assert(queue3.front() == 60);
+    queue3.pop();
+    assert(queue3.front() == 70);
+    queue3.pop();
+
+    assert(queue3.empty());
+
+    std::cout << "resize() works correctly\n";
+
+    exception_caught = false;
+    try {
+        queue2.pop();
+    }
+    catch (const std::out_of_range& e) {
+        exception_caught = true;
+    }
+    assert(exception_caught);
+
+    exception_caught = false;
+    try {
+        queue2.front();
+    }
+    catch (const std::out_of_range& e) {
+        exception_caught = true;
+    }
+    assert(exception_caught);
+
+    std::cout << "exceptions work correctly\n";
 
     return 0;
 }
