@@ -1,5 +1,6 @@
 #include "stack.h"
 #include "queue.h"
+#include "min_stack.h"
 #include <iostream>
 #include <stdexcept>
 #include <cassert>
@@ -165,6 +166,92 @@ int main() {
     assert(exception_caught);
 
     std::cout << "exceptions work correctly\n";
+
+    std::cout << "=== Testing min_stack ===\n";
+
+    MinStack<int> min_stack;
+
+    min_stack.push(5);
+    min_stack.push(3);
+    min_stack.push(7);
+    min_stack.push(2);
+    min_stack.push(4);
+
+    assert(min_stack.top() == 4);
+    std::cout << "top() works correctly\n";
+
+    assert(min_stack.min() == 2);
+    std::cout << "min() works correctly\n";
+
+    min_stack.pop();
+    assert(min_stack.top() == 2);
+    assert(min_stack.min() == 2);
+    std::cout << "pop() works correctly\n";
+
+    min_stack.pop();
+    assert(min_stack.top() == 7);
+    assert(min_stack.min() == 3);
+    std::cout << "minimum updates correctly\n";
+
+    min_stack.pop();
+    min_stack.pop();
+
+    assert(min_stack.top() == 5);
+    assert(min_stack.min() == 5);
+    std::cout << "minimum after several pops works correctly\n";
+
+    min_stack.pop();
+    assert(min_stack.empty());
+    std::cout << "empty() works correctly\n";
+
+    exception_caught = false;
+
+    try {
+        min_stack.top();
+    }
+    catch (const std::out_of_range& e) {
+        exception_caught = true;
+    }
+    assert(exception_caught);
+
+    exception_caught = false;
+
+    try {
+        min_stack.min();
+    }
+    catch (const std::out_of_range& e) {
+        exception_caught = true;
+    }
+    assert(exception_caught);
+
+    exception_caught = false;
+
+    try {
+        min_stack.pop();
+    }
+    catch (const std::out_of_range& e) {
+        exception_caught = true;
+    }
+    assert(exception_caught);
+
+    std::cout << "exceptions work correctly\n";
+
+    MinStack<int> min_stack2;
+
+    min_stack2.push(3);
+    min_stack2.push(3);
+    min_stack2.push(5);
+
+    min_stack2.pop();
+    assert(min_stack2.min() == 3);
+
+    min_stack2.pop();
+    assert(min_stack2.min() == 3);
+
+    min_stack2.pop();
+    assert(min_stack2.empty());
+
+    std::cout << "duplicate minimums work correctly\n";
 
     return 0;
 }
