@@ -1,11 +1,11 @@
-# Compiled executables
+# Build directories
+build/
+
+# Executable and object files
 *.exe
 *.out
 *.o
 *.obj
 
-# Build directory
-build/
-
-# VS Code local settings
+# Local VS Code settings
 .vscode/
