@@ -9,13 +9,17 @@ private:
     Stack<T> data;  //все значения
     Stack<T> min_data;  //текущие минимумы
 public:
-    void push(const T& value) {
+    void push(T value) {
+        bool is_min = min_data.empty() || value <= min_data.top(); 
         data.push(value);
-        if (min_data.empty()) {
-            min_data.push(value);
-        }
-        else if (value <= min_data.top()) {
-            min_data.push(value);
+        if (is_min) {
+            try {
+                min_data.push(value);
+            }
+            catch (...) {
+                data.pop();
+                throw;
+            }
         }
     }
     void pop() {
@@ -24,10 +28,10 @@ public:
         }
         data.pop();
     }
-    T& top() {
+    const T& top() const {
         return data.top();
     }
-    T& min() {
+    const T& min() const {
         return min_data.top();
     }
     bool empty() const {
