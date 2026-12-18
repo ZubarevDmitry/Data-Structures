@@ -24,7 +24,7 @@ class Queue {
     public:
         Queue() : data(4) {}
 
-        void push(const T& value) {
+        void push(T value) {
             if (count == data.size()) {
                 resize();
             }
