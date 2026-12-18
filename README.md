@@ -1,13 +1,35 @@
-# Data Structures
+# Stack and Queue
 
-A collection of data structures implemented in C++ as part of the Algorithms and Data Structures course at Lobachevsky State University of Nizhny Novgorod (UNN).
-
-The purpose of this repository is to build a reusable collection of data structures for future laboratory assignments and personal projects.
+C++ template implementations of Stack, Queue and MinStack.
 
 ## Implementations
 
-| Branch | Data Structures |
-|---|---|
-| [Stack/Queue](https://github.com/ZubarevDmitry/Data-Structures/tree/Stack/Queue) | Stack, Queue, MinStack |
+- **Stack** — a LIFO data structure based on `std::vector`.
+- **Queue** — a FIFO data structure implemented using a dynamically resizable circular buffer.
+- **MinStack** — a stack supporting constant-time minimum retrieval using an auxiliary stack.
 
-Each implementation is maintained in a separate branch.
+## Time Complexity
+
+| Operation | Stack | Queue | MinStack |
+|---|---|---|---|
+| `push()` | O(1)* | O(1)* | O(1)* |
+| `pop()` | O(1) | O(1) | O(1) |
+| `top()` | O(1) | — | O(1) |
+| `front()` | — | O(1) | — |
+| `min()` | — | — | O(1) |
+| `empty()` | O(1) | O(1) | O(1) |
+| `size()` | O(1) | O(1) | — |
+
+\* Amortized time complexity.
+
+## Build and Test
+
+Requirements: C++17 and CMake 3.16 or later.
+
+```bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Google Test is automatically downloaded by CMake.

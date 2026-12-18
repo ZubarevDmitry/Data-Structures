@@ -1,0 +1,11 @@
+# Build directories
+build/
+
+# Executable and object files
+*.exe
+*.out
+*.o
+*.obj
+
+# Local VS Code settings
+.vscode/
