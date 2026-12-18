@@ -93,3 +93,41 @@ TEST(QueueTests, ThrowsOnEmpty) {
     EXPECT_THROW(queue.pop(), std::out_of_range);
     EXPECT_THROW(queue.front(), std::out_of_range);
 }
+
+TEST(QueueTests, PushOwnElementOnResize) {
+    Queue<int> queue;
+    queue.push(10);
+    queue.push(20);
+    queue.push(30);
+    queue.push(40);
+
+    queue.push(queue.front());
+
+    EXPECT_EQ(queue.size(), std::size_t{5});
+
+    EXPECT_EQ(queue.front(), 10);
+    queue.pop();
+    EXPECT_EQ(queue.front(), 20);
+    queue.pop();
+    EXPECT_EQ(queue.front(), 30);
+    queue.pop();
+    EXPECT_EQ(queue.front(), 40);
+    queue.pop();
+    EXPECT_EQ(queue.front(), 10);
+    queue.pop();
+
+    EXPECT_TRUE(queue.empty());
+}
+
+TEST(QueueTests, ReuseAfterEmpty) {
+    Queue<int> queue;
+    queue.push(10);
+    queue.pop();
+
+    EXPECT_TRUE(queue.empty());
+
+    queue.push(20);
+
+    EXPECT_EQ(queue.front(), 20);
+    EXPECT_EQ(queue.size(), std::size_t{1});
+}
